@@ -94,7 +94,7 @@ namespace SharpModbus
             Execute(new ModbusF16WriteRegisters(slave, address, values));
         }
 
-        private object Execute(IModbusCommand cmd)
+        public object Execute(IModbusCommand cmd)
         {
             var wrapper = protocol.Wrap(cmd);
             var request = new byte[wrapper.RequestLength];

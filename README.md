@@ -23,6 +23,17 @@ using (var master = ModbusMaster.TCP("10.77.0.2", 502))
 }
 ```
 
+## Custom Function Codes
+
+Vendor specific function codes can be sent by implementing `IModbusCommand` and passing it to `ModbusMaster.Execute`. The command fills the request PDU (slave, code, data) and parses the response PDU, the RTU/TCP framing is added by the master. `ResponseLength` must be the exact expected response size. See `ArchiveCommand` in SharpModbus.Test/CustomCommandTest.cs for a complete sample.
+
+```csharp
+using (var master = ModbusMaster.TCP("10.77.0.2", 502))
+{
+    var data = master.Execute(new ArchiveCommand(1, time, 16)) as byte[];
+}
+```
+
 ## Documentation
 
 No documentation yet. Resort to tests at SharpModbus.Test and SharpModbus.Test.Special subprojects for guidance. A couple of real device communication samples are available there.
